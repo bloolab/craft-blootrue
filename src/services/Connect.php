@@ -19,7 +19,7 @@ use yii\base\Component;
  */
 class Connect extends Component
 {
-    public const VERSION = '1.1.0';
+    public const VERSION = '1.1.1';
     public const PLATFORM = 'craft';
     public const TABLE = '{{%blootrue_state}}';
     private const TTL = 300;

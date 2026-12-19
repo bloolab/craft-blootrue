@@ -2,12 +2,12 @@
     "name": "bloolab/craft-blootrue",
     "description": "BlooTrue Reviews for Craft CMS: show your BlooTrue reviews widgets, Work Showcase and photo quote forms.",
     "type": "craft-plugin",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "keywords": ["craft", "cms", "craftcms", "craft-plugin", "reviews", "google reviews", "testimonials", "widget"],
     "license": "MIT",
     "homepage": "https://www.blootrue.com",
     "authors": [{ "name": "BlooLab Technologies Inc.", "homepage": "https://www.blootrue.com" }],
-    "support": { "email": "info@blootrue.com", "docs": "https://www.blootrue.com" },
+    "support": { "email": "info@blootrue.com", "docs": "https://github.com/bloolab/craft-blootrue/blob/main/README.md" },
     "require": {
         "php": "^8.2",
         "craftcms/cms": "^5.0.0"
@@ -18,9 +18,9 @@
     "extra": {
         "handle": "blootrue",
         "name": "BlooTrue Reviews",
-        "developer": "BlooLab Technologies Inc.",
+        "developer": "BlooTrue",
         "developerUrl": "https://www.blootrue.com",
-        "documentationUrl": "https://www.blootrue.com",
+        "documentationUrl": "https://github.com/bloolab/craft-blootrue/blob/main/README.md",
         "class": "bloolab\\blootrue\\Plugin"
     }
 }
