@@ -1,0 +1,29 @@
+{# Settings > Plugins > BlooTrue Reviews: connect the account (stored outside project config). #}
+{% if connection %}
+    <p>Connected to <strong>{{ connection.name ?: 'BlooTrue' }}</strong> ({{ connection.plan ?: 'Free' }}).</p>
+    <table class="data fullwidth">
+        <thead><tr><th>Widget</th><th>Type</th><th>ID</th></tr></thead>
+        <tbody>
+        {% for w in widgets %}<tr><td>{{ w.name }}</td><td>{{ w.type }}</td><td><code>{{ w.id }}</code></td></tr>{% else %}<tr><td colspan="3">No widgets yet. Create one in your BlooTrue dashboard, then refresh.</td></tr>{% endfor %}
+        </tbody>
+    </table>
+    <p>Add a <em>BlooTrue Widget</em> field to an entry type, then pick a widget from the list.</p>
+    <button type="button" class="btn" onclick="blootruePost('blootrue/connect/refresh')">Refresh list</button>
+    <button type="button" class="btn" onclick="blootruePost('blootrue/connect/disconnect')">Disconnect</button>
+{% else %}
+    <p>Connect your BlooTrue account to pick your widgets from a list in the <em>BlooTrue Widget</em> field. No code to copy. You sign in to BlooTrue and approve this site; it can only see your widgets' names.</p>
+    <button type="button" class="btn submit" onclick="blootruePost('blootrue/connect/start')">Connect BlooTrue</button>
+{% endif %}
+{# Plugin settings render inside the settings form, so each action posts its own small form. #}
+<script>
+function blootruePost(action) {
+    var f = document.createElement('form');
+    f.method = 'post';
+    f.action = {{ actionUrl('')|json_encode|raw }}.replace(/\/?$/, '/') + action;
+    var t = document.createElement('input');
+    t.type = 'hidden'; t.name = {{ craft.app.config.general.csrfTokenName|json_encode|raw }}; t.value = {{ craft.app.request.csrfToken|json_encode|raw }};
+    f.appendChild(t);
+    document.body.appendChild(f);
+    f.submit();
+}
+</script>
